@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Demo</title>
+</head>
+<body>
+  <h2>Login</h2>
+  <input id="key" placeholder="Enter demo key"/>
+  <button onclick="login()">Enter</button>
+
+  <div id="app" style="display:none;">
+    <h2>Mask Demo</h2>
+    <input id="text" placeholder="Enter text"/>
+    <button onclick="mask()">Mask</button>
+    <pre id="output"></pre>
+  </div>
+
+<script>
+let DEMO_KEY = "";
+
+function login() {
+  DEMO_KEY = document.getElementById('key').value;
+  document.getElementById('app').style.display = 'block';
+}
+
+async function mask() {
+  const text = document.getElementById('text').value;
+  const res = await fetch('/api/mask', {
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-demo-key': DEMO_KEY
+    },
+    body: JSON.stringify({ texts:[text] })
+  });
+  const data = await res.json();
+  document.getElementById('output').innerText = JSON.stringify(data,null,2);
+}
+</script>
+</body>
+</html>
